@@ -30,6 +30,7 @@ async function fetchRemoteProjects(userId: string): Promise<WorkspaceProject[]> 
 }
 
 function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => localStorage.getItem('dili-theme') === 'light' ? 'light' : 'dark');
   const [user, setUser] = useState<{ id: string; email: string } | null>(null);
   const [projects, setProjects] = useState<WorkspaceProject[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -41,6 +42,11 @@ function App() {
   const [newProjectOpen, setNewProjectOpen] = useState(false);
   const [drawerPiece, setDrawerPiece] = useState<ContentPiece | null>(null);
   const activeProject = projects.find((project) => project.id === activeId) ?? null;
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('dili-theme', theme);
+  }, [theme]);
 
   const refreshRemote = useCallback(async (userId: string) => {
     if (!supabase) return;
@@ -257,11 +263,11 @@ function App() {
   }
 
   if (loading) return <div className="min-h-screen grid place-items-center text-sm text-[#6B6661]">Cargando…</div>;
-  if (!user) return <Login onSubmit={handleAuth} busy={authBusy} error={authError} />;
+  if (!user) return <Login theme={theme} onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} onSubmit={handleAuth} busy={authBusy} error={authError} />;
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <Header email={user.email} onHome={() => { setActiveId(null); setDrawerPiece(null); }} onLogout={() => void logout()} />
+      <Header email={user.email} theme={theme} onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} onHome={() => { setActiveId(null); setDrawerPiece(null); }} onLogout={() => void logout()} />
       <main className="mx-auto max-w-6xl px-4 pb-16 pt-8 md:px-6 md:pt-12">
         {!activeProject ? (
           <ProjectsPage projects={projects} onOpen={(project) => { setActiveId(project.id); setStep(1); }} onNew={() => setNewProjectOpen(true)} onDemo={() => void addDemoProject().catch(() => setToast('No pudimos cargar los datos de demo.'))} />
@@ -276,13 +282,14 @@ function App() {
   );
 }
 
-function Login({ onSubmit, busy, error }: { onSubmit: (event: FormEvent<HTMLFormElement>, mode: 'login' | 'signup') => void; busy: boolean; error: string }) {
+function Login({ theme, onToggleTheme, onSubmit, busy, error }: { theme: 'dark' | 'light'; onToggleTheme: () => void; onSubmit: (event: FormEvent<HTMLFormElement>, mode: 'login' | 'signup') => void; busy: boolean; error: string }) {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   return (
-    <main className="min-h-screen bg-paper px-5 py-8 md:flex md:items-center md:justify-center md:px-10">
+    <main className="relative min-h-screen bg-paper px-5 py-8 text-ink md:flex md:items-center md:justify-center md:px-10">
+      <button onClick={onToggleTheme} className="absolute right-5 top-5 min-h-10 rounded-xl border border-line bg-white px-3 py-2 text-xs font-medium text-ink transition hover:bg-paper" aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}>{theme === 'dark' ? '☀️ Modo claro' : '🌙 Modo oscuro'}</button>
       <div className="mx-auto grid w-full max-w-6xl gap-10 md:grid-cols-[1.15fr_.85fr] md:items-center md:gap-16">
         <section className="flex flex-col items-center text-center md:items-start md:text-left">
-          <img src="/brand/dili-combinado-1.svg" alt="dili · Marketing con IA" className="mb-9 w-64 md:mb-12 md:w-[330px]" />
+          <img src={theme === 'dark' ? '/brand/dili-combinado-1-blanco.svg' : '/brand/dili-combinado-1.svg'} alt="dili · Marketing con IA" className="mb-9 w-64 md:mb-12 md:w-[330px]" />
           <p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-[#8E4149]">Marketing claro para negocios reales</p>
           <h1 className="max-w-xl text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">De tu nicho a un mes de contenido, en minutos.</h1>
           <p className="mt-5 max-w-xl text-base leading-7 text-[#6B6661] md:text-lg">Investigá tu mercado, armá tu estrategia y publicá en Instagram, TikTok y WhatsApp con IA.</p>
@@ -317,8 +324,8 @@ function Login({ onSubmit, busy, error }: { onSubmit: (event: FormEvent<HTMLForm
 
 function PreviewChip({ label, icon }: { label: string; icon: string }) { return <div className="rounded-xl border border-line bg-paper p-3"><p className="text-lg">{icon}</p><p className="mt-2 text-xs font-medium">{label}</p><div className="mt-3 h-1.5 rounded-full bg-[#E7E3DE]"><div className="h-full w-2/3 rounded-full bg-[#C9737A]" /></div></div>; }
 
-function Header({ email, onHome, onLogout }: { email: string; onHome: () => void; onLogout: () => void }) {
-  return <header className="sticky top-0 z-20 border-b border-line bg-white/85 backdrop-blur"><div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-4 md:px-6"><button onClick={onHome} aria-label="Volver a mis proyectos"><img src={logoHorizontal} alt="dili" className="w-[94px] md:w-[108px]" /></button><div className="flex items-center gap-3"><span className="hidden max-w-48 truncate text-sm text-[#6B6661] sm:block">{email}</span><button onClick={onLogout} className="min-h-10 rounded-xl border border-line bg-white px-3 text-sm font-medium transition hover:bg-paper">Cerrar sesión</button></div></div></header>;
+function Header({ email, theme, onToggleTheme, onHome, onLogout }: { email: string; theme: 'dark' | 'light'; onToggleTheme: () => void; onHome: () => void; onLogout: () => void }) {
+  return <header className="sticky top-0 z-20 border-b border-line bg-white/85 backdrop-blur"><div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-4 md:px-6"><button onClick={onHome} aria-label="Volver a mis proyectos"><img src={theme === 'dark' ? '/brand/dili-horizontal-opcion1-blanco.svg' : logoHorizontal} alt="dili" className="w-[94px] md:w-[108px]" /></button><div className="flex items-center gap-2 sm:gap-3"><span className="hidden max-w-48 truncate text-sm text-[#6B6661] lg:block">{email}</span><button onClick={onToggleTheme} className="min-h-10 rounded-xl border border-line bg-white px-3 text-xs font-medium transition hover:bg-paper sm:text-sm" aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}>{theme === 'dark' ? '☀️ Claro' : '🌙 Oscuro'}</button><button onClick={onLogout} className="min-h-10 rounded-xl border border-line bg-white px-3 text-xs font-medium transition hover:bg-paper sm:text-sm">Cerrar sesión</button></div></div></header>;
 }
 
 function ProjectsPage({ projects, onOpen, onNew, onDemo }: { projects: WorkspaceProject[]; onOpen: (project: WorkspaceProject) => void; onNew: () => void; onDemo: () => void }) {

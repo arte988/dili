@@ -42,4 +42,6 @@ La clave de OpenAI se guarda solo como secreto de Edge Functions. El frontend ut
 - `npm run build` — comprobación TypeScript y build de producción.
 - `npm run preview` — servir el build localmente.
 
+El modo oscuro viene activado por defecto. El control **Claro/Oscuro** alterna el tema y guarda la preferencia en el navegador.
+
 Para Vercel, configurá `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` (o la clave legacy `VITE_SUPABASE_ANON_KEY`). `vercel.json` incluye el rewrite para la aplicación de una sola página.

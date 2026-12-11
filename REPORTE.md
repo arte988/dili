@@ -12,6 +12,7 @@ La aplicación está disponible en [http://localhost:5173](http://localhost:5173
 ## Alcance implementado
 
 - Interfaz adaptable a celular y escritorio, en español, con los logos y la identidad visual de dili.
+- Modo oscuro predeterminado, con alternador claro/oscuro y preferencia guardada en el navegador.
 - Pantalla de acceso y registro; en modo local permite entrar con cualquier correo y contraseña de seis o más caracteres.
 - Creación de proyectos y carga del ejemplo «Pupusería La Bendición».
 - Flujo de tres pasos: investigación, estrategia y calendario.
