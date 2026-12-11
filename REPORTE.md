@@ -47,7 +47,7 @@ npm run build
 
 ## Para conectar Supabase y OpenAI
 
-El entorno no tiene valores reales de Supabase u OpenAI. `.env.example` contiene marcadores de ejemplo; no se creó ni se incluyó un `.env.local` con secretos. Para habilitar el backend conectado:
+El `.env.example` publicado incluye la URL y la clave publishable de Supabase para el cliente; Supabase indica que esta clave es pública y está diseñada para exponerse en frontend, con RLS habilitado. `OPENAI_API_KEY` continúa como marcador de ejemplo. No se creó ni se incluyó un `.env.local`, una `service_role` ni una clave secreta de Supabase. El cliente ahora acepta tanto `VITE_SUPABASE_PUBLISHABLE_KEY` como la variable legacy `VITE_SUPABASE_ANON_KEY`. Para habilitar el backend conectado:
 
 1. Aplicar `supabase/schema.sql` en el proyecto Supabase.
 2. Crear `.env.local` con `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`.

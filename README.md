@@ -15,7 +15,7 @@ En modo demo, los proyectos, estados y fechas se guardan en el navegador. Las ge
 ## Conectar Supabase
 
 1. Creá un proyecto de Supabase y aplicá `supabase/schema.sql` desde el SQL Editor.
-2. Copiá `.env.example` a `.env.local` y configurá `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` con valores del proyecto.
+2. Copiá `.env.example` a `.env.local`. El cliente acepta `VITE_SUPABASE_PUBLISHABLE_KEY` (recomendado) o la variable legacy `VITE_SUPABASE_ANON_KEY`.
 3. En Auth, desactivá la confirmación de correo si la demo necesita registro inmediato.
 4. Instalá e iniciá sesión en Supabase CLI, enlazá el proyecto y cargá la clave de OpenAI como secreto:
 
@@ -34,7 +34,7 @@ En modo demo, los proyectos, estados y fechas se guardan en el navegador. Las ge
    supabase functions deploy content
    ```
 
-La clave de OpenAI se guarda solo como secreto de Edge Functions. El frontend utiliza la URL y la clave anónima de Supabase; no uses la service role key.
+La clave de OpenAI se guarda solo como secreto de Edge Functions. El frontend utiliza la URL y la clave pública publishable/anon de Supabase; no uses la service role o una secret key.
 
 ## Comandos
 
@@ -42,4 +42,4 @@ La clave de OpenAI se guarda solo como secreto de Edge Functions. El frontend ut
 - `npm run build` — comprobación TypeScript y build de producción.
 - `npm run preview` — servir el build localmente.
 
-Para Vercel, configurá las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`. `vercel.json` incluye el rewrite para la aplicación de una sola página.
+Para Vercel, configurá `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` (o la clave legacy `VITE_SUPABASE_ANON_KEY`). `vercel.json` incluye el rewrite para la aplicación de una sola página.
