@@ -58,6 +58,6 @@ Los pasos detallados están en [README.md](README.md).
 
 ## Git y publicación
 
-La carpeta tiene un repositorio Git aislado, con el remoto `https://github.com/arte988/dili.git`. El commit inicial de la aplicación es `2581d6e` (`feat: inicia dili con flujo de marketing completo`); el reporte se guardó después en un commit local aparte.
+La carpeta tiene un repositorio Git aislado, con el remoto `https://github.com/arte988/dili.git`. El commit inicial de la aplicación es `2581d6e` (`feat: inicia dili con flujo de marketing completo`); el reporte se agregó después.
 
-El usuario autorizó la publicación. El intento de `git push -u origin main` respondió **403**: la cuenta de GitHub autenticada no tiene permiso de escritura en `arte988/dili`. No se publicó ningún commit. Para completar la subida, hay que dar acceso de escritura a la cuenta conectada o autenticar Git con una cuenta que ya tenga ese permiso.
+La rama `main` se publicó correctamente en `origin/main`. Git estaba usando una credencial distinta a la cuenta activa `arte988`; se configuró el helper de GitHub CLI únicamente en este repositorio para completar la subida. No se modificó ni publicó nada en otros repositorios.
